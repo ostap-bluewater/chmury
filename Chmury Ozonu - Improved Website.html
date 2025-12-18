@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHMURY OZONU - Profesjonalne usługi ozonowania, dezynfekcja, deratyzacja w Warszawie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a5f7a;
+            --accent-color: #2ecc71;
+            --dark-bg: #0f2c3a;
+            --light-bg: #f8f9fa;
+            --text-dark: #1a1a1a;
+            --text-light: #555;
+            --border-color: #ddd;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-bg) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-bg) 100%);
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 0.8rem 2.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background-color: #27ae60;
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--light-bg);
+            padding: 4rem 2rem;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 2rem;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-bg) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-title {
+            color: var(--white);
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .feature-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-color);
+        }
+
+        .feature-item p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-bg);
+            padding: 4rem 2rem;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-content {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+        }
+
+        .contact-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item a,
+        .contact-item p {
+            color: var(--text-light);
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">☁️</span>
+                <span>CHMURY OZONU</span>
+            </div>
+            <nav>
+                <a href="#uslugi">Usługi</a>
+                <a href="#o-nas">O nas</a>
+                <a href="#zalety">Zalety</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Profesjonalna dezynfekcja bez kompromisów</h1>
+        <p>Wysokie stężenie ozonu eliminuje wirusy, bakterie i alergeny. Innowacyjne technologie dla bezpieczeństwa Twojego domu i biznesu.</p>
+        <a href="#kontakt" class="cta-button">Skontaktuj się z nami</a>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="about-container">
+            <h2 class="section-title">O nas</h2>
+            <p class="about-text">
+                Chmury Ozonu to nowoczesna firma działająca od listopada 2021 roku, specjalizująca się w usługach dezynsekcji, ozonowania i deratyzacji. Nasze podejście łączy innowacyjne technologie z indywidualnym podejściem do każdego klienta, zapewniając usługi najwyższej jakości. Działamy zgodnie z aktualnymi wytycznymi i procedurami, dbając o bezpieczeństwo i komfort naszych klientów.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="uslugi">
+        <div class="services-container">
+            <h2 class="section-title">Nasze usługi</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🐛</div>
+                    <h3>Dezynsekcja</h3>
+                    <p>Skuteczne zwalczanie insektów przy użyciu certyfikowanych środków i nowoczesnych metod. Gwarancja 6-miesięczna na wykonane usługi.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💨</div>
+                    <h3>Ozonowanie</h3>
+                    <p>Dezynfekcja bez chemii – wysokie stężenie ozonu eliminuje wirusy, bakterie i alergeny. Bezpieczne dla człowieka i środowiska.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🐭</div>
+                    <h3>Deratyzacja</h3>
+                    <p>Skuteczna eliminacja gryzoni przy użyciu profesjonalnych metod i sprzętu. Długotrwałe efekty i zapobieganie.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧼</div>
+                    <h3>Dezodoryzacja</h3>
+                    <p>Eliminacja nieprzyjemnych zapachów z pomieszczeń, lokali i pojazdów. Kompleksowe rozwiązanie dla świeżości.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>Deakaryzacja</h3>
+                    <p>Profesjonalne usługi zwalczania roztocza kurzu domowego. Szczególnie ważne dla alergików.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚗</div>
+                    <h3>Ozonowanie Pojazdów</h3>
+                    <p>Dezynfekcja i odświeżanie wnętrza pojazdów. Kompleksowe czyszczenie na poziomie molekularnym.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="zalety">
+        <div class="features-container">
+            <h2 class="section-title features-title">Co nas wyróżnia?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h4>✓ Doświadczenie i profesjonalizm</h4>
+                    <p>Działamy od 2021 roku, zdobywając zaufanie wielu klientów dzięki profesjonalnym usługom.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>✓ Indywidualne podejście</h4>
+                    <p>Dostosowujemy metody działania do potrzeb każdego klienta i specyfiki jego lokalizacji.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>✓ Nowoczesne technologie</h4>
+                    <p>Wykorzystujemy innowacyjne metody i najnowszy sprzęt dostępny na rynku.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>✓ Bezpieczeństwo</h4>
+                    <p>Stosujemy tylko certyfikowane i bezpieczne środki dla zdrowia człowieka.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>✓ Gwarancja jakości</h4>
+                    <p>Oferujemy 6-miesięczną gwarancję na wykonane usługi dezynsekcji.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>✓ Zasięg Warszawy</h4>
+                    <p>Profesjonalne obsługiwanie klientów na terenie Warszawy i Mazowsza.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="kontakt">
+        <div class="contact-container">
+            <h2 class="section-title">Skontaktuj się z nami</h2>
+            <div class="contact-content">
+                <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 1.5rem;">
+                    Chcesz dowiedzieć się więcej o naszych usługach? Jesteśmy dostępni dla Ciebie!
+                </p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>📞 Telefon</h4>
+                        <a href="tel:+48795896707">795 896 707</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>✉️ Email</h4>
+                        <a href="mailto:kontakt@chmuryozonu.pl">kontakt@chmuryozonu.pl</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Lokalizacja</h4>
+                        <p>Warszawa i Mazowieckie</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Chmury Ozonu. Wszystkie prawa zastrzeżone. | Profesjonalne usługi dezynsekcji, ozonowania i deratyzacji w Warszawie</p>
+    </footer>
+</body>
+</html>
